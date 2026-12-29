@@ -1,0 +1,125 @@
+version: "v0.4"
+project:
+  name: "Hermite–Gabor descent in dimension 25"
+  description: >-
+    In dimension 25 the unique orthonormal Gabor generator nearest to the positive
+    normalized oscillator ground state fails to minimize the sum of the two
+    squared difference norms even locally. Rotating eight Zak phases gives
+    arbitrarily close generators of lower energy while preserving reality,
+    both Fourier symmetries and the first sample. The theorem includes an exact
+    squared distance and a strict quantitative energy bound.
+  authors: ["Abhinav Nigam"]
+  license: "MIT"
+  responsible_maintainers: ["Abhinav Nigam"]
+classification:
+  arxiv: ["math.CA"]
+  msc2020: ["42C15", "42A38"]
+sources:
+  - title: "A Hermite–Gabor counterexample in dimension 25"
+    type: paper
+    authors: ["Abhinav Nigam"]
+    id: "sha256:a1431335a33ecbbacc14599c79a1f8b6c303dcd4dba79344fbdcdf991419d5de"
+    location: "Private working manuscript, Theorem 1.1, 2026"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The manuscript and theorem were developed in parallel under the author's direction. The digest identifies the manuscript version used for alignment."
+  - title: "Optimal Finite Gabor Windows and the Additive Gap of the Hermite Construction"
+    type: paper
+    authors: ["Abhinav Nigam"]
+    id: "https://github.com/AbhinavNigam123/finite-gabor-windows/releases/tag/v1.0.0"
+    location: "Section 3, 2026"
+    relationship: adapts
+    note: "Earlier one-site formal result and a symmetry-preserving variation on paper. The present theorem gives an explicit eight-site formal path."
+  - title: "Numerical Methods and the Finite Balian–Low Conjecture"
+    authors: ["Kyle Bowman"]
+    type: other
+    location: "UNC Wilmington, 2016, Conjecture 3.6(ii), equation (3.7), p. 28"
+    id: "https://dl.uncw.edu/etd/2016-2/bowmank/kylebowman.pdf"
+    relationship: background
+    note: "MS thesis. The objective uses counting norm and unitary coordinates. We take the 25 distinct atoms."
+  - title: "The finite Balian–Low conjecture"
+    authors: ["Mark Lammers", "Simon Stampe"]
+    type: paper
+    id: "https://doi.org/10.1109/SAMPTA.2015.7148867"
+    location: "SampTA 2015, 139–143"
+    relationship: background
+    note: "Earlier formulation. The precise printed wording of V.2(2) has not been verified here."
+  - title: "Balian–Low type theorems in finite dimensions"
+    authors: ["S. Nitzan", "J. F. Olsen"]
+    type: paper
+    id: "https://doi.org/10.1007/s00208-018-1719-3"
+    relationship: background
+    note: "The finite Balian–Low growth bounds are a separate question."
+  - title: "Relative Asymptotic Optimality of Finite Hermite Gabor Windows"
+    authors: ["Josiah Park"]
+    type: paper
+    id: "https://arxiv.org/abs/2612.12331v1"
+    relationship: background
+    note: "Relative optimality along odd sides is consistent with the finite statement."
+  - title: "The finite Hermite window does not minimize the finite Balian–Low energy in odd dimension d ≥ 5"
+    authors: ["Kangsu Kim"]
+    type: paper
+    id: "https://doi.org/10.5281/zenodo.25734991"
+    relationship: other
+    note: "Overlapping work identified during preparation for release. Its written proof treats every odd side from five. Novelty and priority are not claimed."
+related_formalizations:
+  - id: "https://github.com/AbhinavNigam123/finite-gabor-windows/tree/33d9b97228e74078ca7e63ff06dc8128816d5d6a/lean"
+    relationship: builds-on
+    note: "Earlier one-site development for 25 samples. The path in the present statement preserves additional symmetries."
+  - id: "git:a269c9427e336c4fbd5effe87178d27cdd869750"
+    relationship: builds-on
+    note: "Earlier unpublished orbit development by the same project, including shared spectral and interval estimates."
+  - id: "git:694af3a1fad571cf96cf7b56c7dd259fc9d6230b"
+    relationship: adapts
+    note: "Unpublished Nearby and Sharp proofs from this project supply the local and energy arguments."
+  - id: "https://github.com/karma012382/finite-hermite-gabor-noncritical-lean4/releases/tag/v1.0.0"
+    relationship: other
+    note: "Related formalization for sufficiently large odd sides. Our formal statement fixes side five. No code from that project is imported."
+status:
+  scope: >-
+    One finite theorem covering existence and uniqueness of the positive normalized
+    ground state, unitary Zak coordinates, nonvanishing, nearest point, constraints,
+    distance, strict gain and failure of local minimality. No claim for general
+    side lengths, global replacement or the asymptotic gap.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI Codex (GPT-6 family, GPT-6.3 Astra requested where available, individual versions incompletely logged)"]
+      framework: "Codex"
+      tool_setup: "Local Lean, Mathlib tactics, exact arithmetic, Lake Comparator and detached export replay"
+      cost:
+        wall_time: "Multiple stages over days, active total untracked"
+        spend_usd: "subscription-based"
+        hardware: "Local CPU for checking, hosted AI inference"
+      prompting_notes: "Find and challenge a finite counterexample, specify the full manuscript claim separately, prove and audit the solution."
+  spend_usd: "subscription-based"
+  notes: >-
+    Abhinav Nigam directed the work. AI agents contributed to mathematical discovery,
+    proof design, manuscript drafting, formal specification, implementation,
+    debugging, internal review and submission preparation.
+fidelity:
+  divergences: >-
+    The path, distance and strict scaled gain match Theorem 1.1. The printed
+    circle classification and derivative calculation lie outside the target.
+    The proof uses finite enclosures and identities. The single intentional
+    placeholder in Challenge.lean is excluded from the implementation counts.
+    Comparator allows only propext, Quot.sound and Classical.choice.
+review:
+  status: "agent-reviewed"
+  notes: >-
+    The separately written challenge was informed by earlier proofs. Local
+    Comparator checks accepted the selected theorem and rejected an altered
+    gain. A targeted export replay succeeded. A full unfiltered export was
+    interrupted. No independent human review is claimed.
+alignment:
+  namespace: Window
+  statements:
+    - source: "A Hermite–Gabor counterexample in dimension 25, Theorem 1.1"
+      lean: Window.strictDescent
+      module: Solution
+      status: proved
+      note: "The nearest point comparison uses all generators. The descent path also fixes the first sample."
+acknowledgements: "Lean, Mathlib, Comparator and checker developers, the cited authors, and OpenAI Codex."
