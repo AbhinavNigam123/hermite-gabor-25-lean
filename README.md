@@ -20,7 +20,7 @@ Both $p$ and $w_t$ are real, fixed by the two unitary Fourier transforms and equ
 
 ## Scope and related work
 
-- This formalizes Theorem 1.1 of the author's working manuscript *A Hermite–Gabor counterexample in dimension 25*. The manuscript and formal proof developed in parallel. The manuscript is identified by its digest in the metadata. The Lean proof uses certified inequalities. It does not verify the manuscript's derivative argument, any classification of the optimizers or a limiting energy gap.
+- This formalizes Theorem 1.1 of my working manuscript *A Hermite–Gabor counterexample in dimension 25*. The manuscript and formal proof developed in parallel. The manuscript is identified by its digest in the metadata. The Lean proof uses certified inequalities. It does not verify the manuscript's derivative argument, any classification of the optimizers or a limiting energy gap.
 - The historical [v1.0.0 draft and code](https://github.com/AbhinavNigam123/finite-gabor-windows/releases/tag/v1.0.0) contained a one-site Lean result and a separate eight-site argument on paper. The present formalization extends the earlier work. It has its own release history.
 - The comparison uses [Bowman, Conjecture 3.6(ii) and (3.7)](https://dl.uncw.edu/etd/2016-2/bowmank/kylebowman.pdf#page=37), taking the distinct atoms in each index and the unitary Fourier convention. The source comparison is a mathematical interpretation outside the checked statement. [Park's relative asymptotic theorem](https://arxiv.org/abs/2612.12331v1) is compatible with failure of local minimality at a fixed dimension.
 - [Kangsu Kim's v1.0.0](https://doi.org/10.5281/zenodo.25734991) reports noncriticality for every odd side at least five. Its [formal scope](https://github.com/karma012382/finite-hermite-gabor-noncritical-lean4/releases/tag/v1.0.0) covers sufficiently large odd sides, with the explicit small cases treated separately. The theorem here fixes the side at five and gives the symmetric path and quantitative bounds above. Novelty remains unestablished.
@@ -40,4 +40,4 @@ Check the selected theorem, the statement comparison and the individual kernel r
 
 ## Contributions and license
 
-Abhinav Nigam directed this research. OpenAI Codex agents contributed substantially to discovery, proof design, writing, the formal specification, implementation, debugging and internal review. No independent human verification is claimed. The [MIT license](LICENSE) covers this repository. Referenced papers and external dependencies retain their own terms.
+I directed this research. OpenAI Codex agents contributed substantially to discovery, proof design, writing, the formal specification, implementation, debugging and internal review. No independent human verification is claimed. The [MIT license](LICENSE) covers this repository. Referenced papers and external dependencies retain their own terms.

@@ -22,7 +22,7 @@ sources:
     location: "Private working manuscript, Theorem 1.1, 2026"
     relationship: formalizes
     author_endorsement: participated
-    note: "The manuscript and theorem were developed in parallel under the author's direction. The digest identifies the manuscript version used for alignment."
+    note: "I directed the parallel development of the manuscript and theorem. The digest identifies the manuscript version used for alignment."
   - title: "Optimal Finite Gabor Windows and the Additive Gap of the Hermite Construction"
     type: paper
     authors: ["Abhinav Nigam"]
@@ -97,7 +97,7 @@ automation:
       prompting_notes: "Find and challenge a finite counterexample, specify the full manuscript claim separately, prove and audit the solution."
   spend_usd: "subscription-based"
   notes: >-
-    Abhinav Nigam directed the work. AI agents contributed to mathematical discovery,
+    I directed the work. AI agents contributed to mathematical discovery,
     proof design, manuscript drafting, formal specification, implementation,
     debugging, internal review and submission preparation.
 fidelity:
