@@ -1,8 +1,12 @@
-# Hermite–Gabor descent in dimension 25
+# A Lean proof of Hermite–Gabor descent in dimension 25
 
-**Abhinav Nigam** · Lean 4.37.1 · [Statement](Challenge.lean) · [Proof](Solution.lean) · [Comparator configuration](comparator.json) · [Provenance](formalization.yaml)
+**Abhinav Nigam** · [Paper on Hexagon](https://hexagonmath.org/2612.11557) · [Software DOI](https://doi.org/10.5281/zenodo.25808635) · [Original Gabor project](https://github.com/AbhinavNigam123/finite-gabor-windows)
 
-The orthonormal Gabor generator nearest to the discrete oscillator ground state can be improved in every neighborhood. Here the improvement preserves reality, both Fourier symmetries and the value at the first sample. The distinction is between distance to the ground state and the difference energy of the generator.
+In dimension 25, the finite Hermite window is the nearest orthonormal Gabor generator to the discrete oscillator ground state. It fails to minimize time–frequency difference energy even locally. Changing eight Zak phases gives a better window in every neighborhood while preserving reality, both Fourier symmetries and the value at sample zero.
+
+This repository formalizes the finite counterexample in Theorem 1.1 of [*Optimal Gabor windows and the failure of the finite Balian–Low minimization conjecture*](https://hexagonmath.org/2612.11557). The statement gives explicit bounds on both the energy improvement and the distance moved.
+
+**Lean 4.37.1** · [Statement](Challenge.lean) · [Proof](Solution.lean) · [Comparator configuration](comparator.json) · [Provenance](formalization.yaml)
 
 ## What `Window.strictDescent` says
 
@@ -20,10 +24,10 @@ Both $p$ and $w_t$ are real, fixed by the two unitary Fourier transforms and equ
 
 ## Scope and related work
 
-- This formalizes Theorem 1.1 of my working manuscript *A Hermite–Gabor counterexample in dimension 25*. The manuscript and formal proof developed in parallel. The manuscript is identified by its digest in the metadata. The Lean proof uses certified inequalities. It does not verify the manuscript's derivative argument, any classification of the optimizers or a limiting energy gap.
-- The historical [v1.0.0 draft and code](https://github.com/AbhinavNigam123/finite-gabor-windows/releases/tag/v1.0.0) contained a one-site Lean result and a separate eight-site argument on paper. The present formalization extends the earlier work. It has its own release history.
+- I first released the [preliminary manuscript and code on 27 December 2026 UTC](https://github.com/AbhinavNigam123/finite-gabor-windows/releases/tag/v1.0.0). The [nonstationarity result in the manuscript](https://github.com/AbhinavNigam123/finite-gabor-windows/blob/v1.0.0/math/hermite.tex#L88-L90) covers every odd side $d \ge 5$. The original Lean proof verified a one-site change at $d=5$. This later [eight-site formalization](https://github.com/AbhinavNigam123/hermite-gabor-25-lean/releases/tag/v1.0.0) has its own release history.
+- The digest in [formalization.yaml](formalization.yaml) identifies the working manuscript *A Hermite–Gabor counterexample in dimension 25*. The proof uses certified inequalities. The derivative argument, Theorems 1.2–1.5 of the revised preprint and historical attribution lie outside the checked statement.
 - The comparison uses [Bowman, Conjecture 3.6(ii) and (3.7)](https://dl.uncw.edu/etd/2016-2/bowmank/kylebowman.pdf#page=37), taking the distinct atoms in each index and the unitary Fourier convention. The source comparison is a mathematical interpretation outside the checked statement. [Park's relative asymptotic theorem](https://arxiv.org/abs/2612.12331v1) is compatible with failure of local minimality at a fixed dimension.
-- [Kangsu Kim's v1.0.0](https://doi.org/10.5281/zenodo.25734991) reports noncriticality for every odd side at least five. Its [formal scope](https://github.com/karma012382/finite-hermite-gabor-noncritical-lean4/releases/tag/v1.0.0) covers sufficiently large odd sides, with the explicit small cases treated separately. The theorem here fixes the side at five and gives the symmetric path and quantitative bounds above. Novelty remains unestablished.
+- [Kangsu Kim's 29 December 2026 release](https://github.com/karma012382/finite-hermite-gabor-noncritical-lean4/releases/tag/v1.0.0) gives a different proof for odd sides at least five. [Kim's revised paper and code](https://doi.org/10.5281/zenodo.25776963) give quantitative phase estimates. The theorem checked here fixes $d=5$ and gives the symmetric path and bounds above.
 
 ## Checking the formalization
 

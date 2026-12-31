@@ -1,0 +1,24 @@
+cff-version: "1.2.0"
+message: "Please cite the Hexagon preprint for the mathematical results and the tagged release for the code."
+type: "software"
+title: "Hermite–Gabor descent in dimension 25: a Lean formalization"
+authors:
+  - family-names: "Nigam"
+    given-names: "Abhinav"
+    orcid: "https://orcid.org/0009-0001-2329-6356"
+repository-code: "https://github.com/AbhinavNigam123/hermite-gabor-25-lean"
+version: "1.0.0"
+date-released: "2026-12-30"
+doi: "10.5281/zenodo.25808635"
+license: "MIT"
+preferred-citation:
+  type: "article"
+  status: "preprint"
+  title: "Optimal Gabor windows and the failure of the finite Balian–Low minimization conjecture"
+  authors:
+    - family-names: "Nigam"
+      given-names: "Abhinav"
+      orcid: "https://orcid.org/0009-0001-2329-6356"
+  journal: "Hexagon preprint 2612.11557"
+  year: 2026
+  url: "https://hexagonmath.org/2612.11557"
